@@ -1,0 +1,116 @@
+════════════════════════════════════════════════════════════════
+  JEKETI RHYTHM — AUTOPLAY
+  Panduan cepat (2 menit)
+════════════════════════════════════════════════════════════════
+
+Isi folder ini:
+  1. jeketi-autoplay.user.js     -> bot-nya (file utama)
+  2. jeketi-autoplay-SALIN.txt   -> isi yang sama, buat gampang copy
+  3. PANDUAN.txt                 -> file ini
+
+
+════════════════════════════════════════════════════════════════
+CARA 1 — TANPA INSTALL APA-APA (paling cepat)
+════════════════════════════════════════════════════════════════
+
+1. Buka folder ini di Google Drive, klik file "jeketi-autoplay-SALIN.txt"
+2. Klik kanan di teksnya -> pilih semua (Ctrl+A) -> Copy (Ctrl+C)
+   (atau: tanda ⋮ di kanan atas -> "Download", buka pakai Notepad)
+
+3. Buka game:   https://jeketi-rhythm.web.id/game
+   Tunggu sampai layar judul muncul.
+
+4. Tekan F12  -> tab "Console"
+   * Kalau muncul peringatan, ketik  allow pasting  lalu Enter.
+
+5. Paste (Ctrl+V) -> Enter.
+   Muncul panel hijau "AUTOPLAY ON" di kiri bawah = berhasil.
+
+6. Pilih lagu seperti biasa (klik kartu -> YES) -> bot langsung ikut mencet.
+
+CATATAN: cara ini hilang tiap halaman di-refresh. Kalau mau permanen,
+pakai CARA 2.
+
+
+════════════════════════════════════════════════════════════════
+CARA 2 — TAMPERMONKEY (auto-load tiap buka game)
+════════════════════════════════════════════════════════════════
+
+1. Install ekstensi "Tampermonkey":
+   - Chrome / Edge : Chrome Web Store -> cari "Tampermonkey"
+   - Firefox       : addons.mozilla.org -> "Tampermonkey"
+   - Safari        : "Userscripts" (App Store)
+
+2. Klik ikon Tampermonkey -> "Create a new script..."
+
+3. Hapus semua isi yang ada di editor.
+
+4. Buka "jeketi-autoplay-SALIN.txt" dari Drive, Copy semua isinya,
+   lalu Paste ke editor Tampermonkey.
+
+5. Simpan: Ctrl+S  (Cmd+S di Mac).
+
+6. Buka https://jeketi-rhythm.web.id/game -> panel "AUTOPLAY ON"
+   otomatis muncul, dan otomatis aktif lagi tiap kali kamu buka game.
+
+
+════════════════════════════════════════════════════════════════
+KONTROL
+════════════════════════════════════════════════════════════════
+
+  F8              = bot ON / OFF
+  ` (backtick)    = pause bot (lagu tetap jalan)
+  Klik ON / OFF   = sama seperti F8
+  Klik II         = sama seperti backtick
+  Slider -80..+80 = geser timing bot (ms)
+                    bot kerasa cepat  -> geser ke +
+                    bot kerasa lambat -> geser ke -
+  Panel bisa di-drag kalau nutupin layar
+
+Cek status di Console:
+  __JK_AUTO.diag()      -> chart ketemu? not berapa? tekan berapa?
+  __JK_AUTO.help()      -> daftar perintah
+
+
+════════════════════════════════════════════════════════════════
+HASIL YANG SUDAH DITES
+════════════════════════════════════════════════════════════════
+
+Run full 1 lagu di situs asli (Ayo Senyumlah, 724 not):
+  722 PERFECT, 0 GREAT/GOOD/BAD, max combo 722, skor 498.967 (tanpa bonus kartu)
+
+Skor kamu 1.576.220 = skor dasar x multiplier kartu oshi/shop (~3,16x).
+Jadi 100.0% itu artinya semua not kena PERFECT.
+
+
+════════════════════════════════════════════════════════════════
+KALAU MACET
+════════════════════════════════════════════════════════════════
+
+"nunggu lagu" terus          -> lagu belum mulai, tunggu not pertama
+"chart tidak ketemu"         -> jalankan __JK_AUTO.diag(), lihat audioId
+bot mencet tapi tak ada reaksi -> keybind kamu bukan D F J K:
+                                 __JK_AUTO.setKeys(['KeyA','KeyS','KeyK','KeyL'])
+banyak EARLY (terlalu cepat) -> slider ke +
+banyak LATE (terlalu lambat) -> slider ke -
+
+2 MISS di awal lagu: itu dari game-nya. Kalau not pertama jatuh sebelum
+hitungan 3-2-1 selesai, game belum menilai apa pun (masih mode countdown),
+jadi not itu otomatis MISS. Tidak bisa dihindari input apa pun.
+
+
+════════════════════════════════════════════════════════════════
+SOAL LEADERBOARD
+════════════════════════════════════════════════════════════════
+
+Skor 1.576.220 yang kamu kirim ke leaderboard itu hasil bot, dan sekarang
+ada di peringkat 1. Pemain lain tidak punya cara tahu itu bot.
+
+Server game tidak bisa mendeteksinya, jadi keputusannya ada di kamu:
+- pakai buat latihan / belajar pola not / debug chart: aman
+- naruh skor bot di puncak leaderboard publik: itu yang bikin pemain
+  lain main sia-sia
+
+Kalau mau lebih adil: simpan prestasi itu buat kamu sendiri, dan biarkan
+puncak leaderboard diisi orang yang main manual. Bot ini tidak pernah
+auto-submit skor — semua pengiriman ke leaderboard kamu yang klik.

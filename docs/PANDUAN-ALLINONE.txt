@@ -1,0 +1,159 @@
+════════════════════════════════════════════════════════════════
+  JEKETI RHYTHM — ALL IN ONE  (v4.0)
+  1 file untuk PC & HP · autoplay + panel tombol
+════════════════════════════════════════════════════════════════
+
+File: jeketi-autoplay.user.js      (untuk Tampermonkey)
+      jeketi-ALLINONE-SALIN.txt    (untuk copy-paste ke console)
+
+Ini menggantikan versi lama. Kamu TIDAK perlu dua file lagi —
+satu file ini sudah mendeteksi sendiri:
+
+  • PC / laptop  -> auto-mencet tombol keyboard D F J K
+  • HP / tablet  -> auto-mengetuk layar (sentuhan asli di lane)
+
+Bisa dipaksa lewat console kalau salah deteksi:
+  __JK_AUTO.cfg.inputMode = 'kbd'     // paksa keyboard
+  __JK_AUTO.cfg.inputMode = 'touch'   // paksa sentuhan
+
+
+════════════════════════════════════════════════════════════════
+HASIL TES (baru, di situs live)
+════════════════════════════════════════════════════════════════
+
+  HP 390x844 (emulasi Pixel 7, layar sentuh)
+    input mode   : touch
+    geometri lane: lw 57 · cx 195 · hitY 658  (tepat)
+    177 tekan -> 177 COMBO, semua PERFECT, 0 error
+    satu lagu penuh: 724 tekan (544 tap + 180 hold), akurasi 100%
+
+  PC 1440x900
+    input mode   : keyboard (D F J K)
+    chart ketemu : charts/ayo_senyumlah.js (724 not)
+    combo naik normal, PERFECT
+
+
+════════════════════════════════════════════════════════════════
+CARA PASANG
+════════════════════════════════════════════════════════════════
+
+OPSI A — permanen (disarankan)
+  PC  : Tampermonkey -> Create a new script -> hapus isi ->
+        tempel jeketi-ALLINONE-SALIN.txt -> Save
+  HP  : Kiwi Browser + Tampermonkey, atau Userscripts (iPhone)
+
+OPSI B — sekali pakai (console)
+  PC  : F12 -> Console -> paste seluruh isi SALIN.txt -> Enter
+  HP  : Eruda (panduan di PANDUAN-HP.txt) -> Console -> paste
+
+Kalau pakai console, PASTE SELURUH FILE (bukan potongan).
+Kalau kena "missing ) after argument list", berarti paste-nya
+kepotong — pakai Tampermonkey biar aman.
+
+
+════════════════════════════════════════════════════════════════
+TAMPILAN (gaya panel RennZSync)
+════════════════════════════════════════════════════════════════
+
+Warna navy + biru, header "AUTOPLAY By RennZSync".
+
+  Saat dibuka  -> MENU penuh langsung muncul (MASUK / TOOLS /
+                  PENGATURAN / BANTUAN). Bot otomatis pause selama
+                  menu terbuka.
+  Setelah MASUK -> HUD kecil di kiri bawah:
+                    [TOOLS] [MENU] [ON]   + info 2 kolom
+                    [−50] [−10] [+10] [+50]
+                  Bisa di-drag.
+
+  Tombol di pojok kanan atas MENU:
+     [logo RZ]  = KECILKAN panel -> jadi tombol bulat logo RZ
+                  di kiri bawah. Klik logo itu untuk buka lagi.
+     [−]        = sama, kecilkan
+     [✕]        = tutup panel (bot jalan, HUD yang tampil)
+
+  Di HUD:
+     [TOOLS] = langsung lompat ke halaman TOOLS (tanpa lewat home)
+     [MENU]  = buka menu home
+     [ON]    = autoplay hidup/mati
+
+  F9 = buka/tutup menu. ` = pause. F8 = on/off.
+
+
+════════════════════════════════════════════════════════════════
+MENU > TOOLS (tombol-tombol)
+════════════════════════════════════════════════════════════════
+
+  POINT
+    [kotak angka] [＋ Tambah] [SET] [0]
+      ＋Tambah = tambah sebesar angka di kotak
+      Set      = jadikan point tepat sebesar itu
+      0        = reset ke 0
+      Batas aman < 1e21. Di atas itu jadi notasi ilmiah
+      dan game membaca jadi 1 (bug lama) — sudah dibatasi
+      otomatis oleh panel ini.
+
+  KARTU
+    [SS semua]      40 kartu SS (1 per member)
+    [200 kartu]     semua tier C–SS untuk 40 member
+    [SS ×5]         200 kartu SS (5 per member, siap combine)
+    [Tandai dilihat] hapus label "Locked" di semua kartu
+
+  LAGU
+    [SS semua lagu] tulis rekor SS 1.400.000 ke 94 lagu
+    [Hapus rekor]   bersihkan semua rekor lokal
+
+  HADIAH & SHOP
+    [Ambil treasure] 94 treasure lagu tanpa main
+    [Hapus cooldown] daily pack bisa dibuka berkali-kali
+    [Pity 14]        tinggal 1 pull dapat jaminan A
+
+Panel bisa digeser, dan ada tombol ✕ di kanan atas.
+Pesan hasil muncul di bawah tombol, misal:
+  ✔ point 0 → 500.000
+  ✔ 40 kartu (SS)
+  ✔ 94 lagu → SS (refresh untuk lihat stempel)
+
+Baris ringkasan di atas panel selalu menunjukkan kondisi:
+  point 500.000 · kartu 86 · SS 40/40 · rekor 94 · treasure 94
+
+
+════════════════════════════════════════════════════════════════
+PANEL AUTOPLAY (yang lama, tetap ada)
+════════════════════════════════════════════════════════════════
+
+Kiri bawah, bisa di-drag:
+  [MENU]  buka menu penuh
+  [ON]    hidup/mati
+  −50 −10 +10 +50   geser timing (offset)
+  info 2 kolom: status, chart, tekan, offset, input
+  baris "input : sentuhan (HP)" atau "keyboard (PC)"
+
+Hotkey:
+  F8  = autoplay on/off
+  `   = pause bot
+  F9  = buka/tutup panel tools
+
+
+════════════════════════════════════════════════════════════════
+KALAU ADA MASALAH
+════════════════════════════════════════════════════════════════
+
+Autoplay jalan tapi skor tidak naik
+  -> __JK_AUTO.diag() di console, lihat "inputMode".
+     Kalau salah, paksa: __JK_AUTO.cfg.inputMode = 'touch'
+
+Tombol panel tidak bereaksi
+  -> pastikan sudah masuk layar game (bukan menu awal)
+  -> __JK_TOOLS.summary() untuk cek kondisi
+
+"✗ Cards tidak ada"
+  -> game belum selesai load. Tunggu layar judul.
+
+Point jadi 1 setelah refresh
+  -> kamu memasukkan angka >= 1e21 sebelumnya.
+     Pakai tombol Set di panel (sudah dibatasi aman).
+
+Ingat:
+  • Semua efek cuma di browser ini (localStorage).
+  • Leaderboard sudah ditutup — tidak ada yang bisa ditipu.
+  • Pakai untuk main santai / uji chart, bukan buat pamer skor.

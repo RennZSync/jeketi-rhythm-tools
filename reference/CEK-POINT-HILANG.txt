@@ -1,0 +1,151 @@
+════════════════════════════════════════════════════════════════
+  POINT HILANG SETELAH RELOAD — CARI PENYEBABNYA
+════════════════════════════════════════════════════════════════
+
+FAKTA DARI KODE GAME (sudah saya periksa):
+  • Tidak ada batas maksimum point, tidak ada yang memotong saldo
+  • Points.reset() tidak pernah dipanggil otomatis
+  • Satu-satunya pengurang point: Points.spend() saat beli di Shop
+  • Point hanya ditulis ke localStorage 'jeketi.points'
+
+Artinya: kalau setelah reload jadi 1, penyebabnya HAMPIR PASTI
+di browser/HP (storage dibersihkan), bukan di game.
+
+Dua kemungkinan besar:
+  A. Storage-nya dihapus browser  -> semua data hilang
+  B. Perintahnya tidak sampai ke window game -> angka tidak
+     pernah berubah, lalu reload memunculkan angka asli
+
+
+════════════════════════════════════════════════════════════════
+TES 1 — APAKAH BROWSER MEMBERSIHKAN STORAGE?
+════════════════════════════════════════════════════════════════
+
+[SEBELUM reload] paste ini:
+
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+G.localStorage.setItem('ck.probe', 'hidup');
+console.log('A. probe:', G.localStorage.getItem('ck.probe'));
+console.log('B. point di storage:', G.localStorage.getItem('jeketi.points'));
+console.log('C. point di memori  :', G.Points ? G.Points.get() : 'Points TIDAK ADA');
+console.log('D. target window    :', G === window ? 'window utama' : 'dalam iframe');
+
+[SETELAH reload] paste ini:
+
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+console.log('A. probe:', G.localStorage.getItem('ck.probe'));
+console.log('B. point di storage:', G.localStorage.getItem('jeketi.points'));
+console.log('C. point di memori  :', G.Points ? G.Points.get() : 'Points TIDAK ADA');
+
+CARA BACA HASILNYA:
+
+  probe hilang (null) setelah reload
+    -> BROWSER menghapus storage. Ini penyebabnya.
+    -> Lihat bagian "KENAPA STORAGE HILANG" di bawah.
+
+  probe MASIH 'hidup', tapi point di storage = null / angka lama
+    -> Storage aman, tapi perintahmu tidak pernah tersimpan.
+       Berarti perintah sebelumnya gagal/typo. Ulangi dengan
+       perintah di bagian "PERINTAH YANG ADA VERIFIKASINYA".
+
+  storage masih 999999, tapi di memori cuma 1
+    -> berarti ada script lain yang menimpa. Laporkan angkanya
+       ke saya, itu kasus menarik.
+
+
+════════════════════════════════════════════════════════════════
+TES 2 — ANGKA '1' ITU DARI MANA?
+════════════════════════════════════════════════════════════════
+
+Cek apa yang sebenarnya tersimpan:
+
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+Object.keys(G.localStorage).sort().forEach(function(k){
+  console.log(k, '=', G.localStorage.getItem(k));
+});
+
+Perhatikan 'jeketi.daily' dan 'jeketi.pack.p1'.
+Kalau kamu sempat ambil Daily Pack / beli pack, point memang
+berkurang — itu bukan bug, itu pembelian.
+
+
+════════════════════════════════════════════════════════════════
+PERINTAH YANG ADA VERIFIKASINYA (pakai ini, jangan yang lama)
+════════════════════════════════════════════════════════════════
+
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+console.log('target:', G === window ? 'window utama' : 'iframe');
+console.log('sebelum:', G.Points.get());
+G.Points.add(999999);
+console.log('sesudah:', G.Points.get());
+console.log('tersimpan:', G.localStorage.getItem('jeketi.points'));
+
+Kalau baris "sesudah" dan "tersimpan" dua-duanya 999999 ->
+berhasil, dan TIDAK perlu reload (angka di pojok langsung ubah).
+
+Kalau "target" tertulis 'window utama' tapi saldo tidak berubah ->
+di HP-mu game ada di iframe dan harus lewat pintu lain. Pakai
+perintah versi paksa di bawah.
+
+
+════════════════════════════════════════════════════════════════
+VERSI PAKSA (kalau iframe bikin ribet)
+════════════════════════════════════════════════════════════════
+
+Cara paling brutal dan selalu berhasil: tulis langsung ke storage
+lalu reload.
+
+localStorage.setItem('jeketi.points', '9999999'); location.reload();
+
+Kalau ini pun jadi 1 setelah reload -> storage kamu memang
+dibersihkan browser.
+
+
+════════════════════════════════════════════════════════════════
+KENAPA STORAGE HILANG (dan solusinya)
+════════════════════════════════════════════════════════════════
+
+1. Mode Incognito / Private
+   -> storage dihapus begitu tab ditutup. Solusi: pakai tab biasa.
+
+2. Chrome: "Clear browsing data on exit" aktif
+   -> Settings > Privacy > hapus centang cookies/storage on exit.
+
+3. iPhone: main di Safari vs Add to Home Screen (PWA)
+   -> dua-duanya punya storage TERPISAH.
+   Solusi: pilih satu, jangan campur.
+
+4. HP penuh / storage diblokir
+   -> setItem gagal tanpa pesan (di kode: try {} catch {} kosong).
+   Cek ruang penyimpanan HP.
+
+5. Browser "Lite"/hemat data atau WebView aplikasi lain
+   -> kadang blokir localStorage. Solusi: Chrome/Kiwi biasa.
+
+6. Bersih-bersih otomatis dari aplikasi optimizer
+   -> matikan untuk domain jeketi-rhythm.web.id
+
+
+════════════════════════════════════════════════════════════════
+BIAR AMAN: BACKUP LEWAT FITUR GAME SENDIRI
+════════════════════════════════════════════════════════════════
+
+Di OPTION ada SAVE DATA (export / import).
+Pakai itu setelah kamu atur point & kartu:
+  export -> simpan teksnya di Notes
+  kalau data hilang -> import lagi
+
+Itu satu-satunya cara yang tetap aman walau storage dibersihkan.
+
+
+════════════════════════════════════════════════════════════════
+TIPS PRAKTIS
+════════════════════════════════════════════════════════════════
+
+  • Tambah point SETELAH semua reload selesai, bukan sebelumnya.
+  • Jangan reload setelah menambah point — tidak perlu.
+  • Belanja dulu di Shop dalam sesi yang sama, baru santai.

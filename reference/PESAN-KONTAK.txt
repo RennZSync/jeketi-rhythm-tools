@@ -1,0 +1,109 @@
+════════════════════════════════════════════════════════════════
+  CARA MENGHUBUNGI PEMBUAT JEKETI RHYTHM
+  (siap copy-paste)
+════════════════════════════════════════════════════════════════
+
+PEMBUATNYA:
+  Nama/handle : bn  (@bnuratmaja)
+  GitHub      : https://github.com/bayunuratmaja13
+  X/Twitter   : https://x.com/bnuratmaja          <-- paling aktif
+  Email publik: bayunuratmaja13@gmail.com          (tercantum di commit)
+  Di game     : layar awal ada tulisan "created by @bnuratmaja"
+
+CATATAN PENTING:
+  • GitHub TIDAK punya DM / "add friend". Yang ada cuma follow,
+    dan follow saja tidak mengirim notifikasi apa pun.
+  • Supaya benar-benar terbaca: pakai X DM, atau buka Issue di repo.
+
+
+════════════════════════════════════════════════════════════════
+JALUR 1 — X / TWITTER  (paling mungkin dibalas)
+════════════════════════════════════════════════════════════════
+
+Buka https://x.com/bnuratmaja -> tombol ✉ (Message)
+
+Template pesan:
+
+---
+Halo kak bn, saya pemain Jeketi Rhythm. Mau tanya baik-baik:
+leaderboard-nya sekarang sudah ditutup (muncul "LEADERBOARD IS
+CLOSED"), apakah ini musimnya sudah selesai dan hasil finalnya
+sudah dikunci, atau nanti dibuka lagi?
+
+Kalau nanti dibuka, ada rencana untuk pengamanan skor (misalnya
+verifikasi di server)? Saya tertarik bantu ide kalau diperlukan.
+
+Makasih banyak, game-nya seru 🙏
+---
+
+
+════════════════════════════════════════════════════════════════
+JALUR 2 — GITHUB ISSUE  (resmi, tersimpan, bisa dibaca publik)
+════════════════════════════════════════════════════════════════
+
+Buka:
+  https://github.com/bayunuratmaja13/jeketi-rhythm-test/issues/new
+
+Judul:
+  Pertanyaan: status leaderboard (closed / final results)
+
+Isi:
+
+---
+Halo, saya pemain Jeketi Rhythm.
+
+Di game sekarang muncul "LEADERBOARD IS CLOSED" dengan tombol
+"SHOW FINAL RESULTS", dan tombol submit tidak lagi mengirim skor.
+
+Yang mau saya tanyakan:
+1. Apakah ini penutupan permanen, atau hanya sementara?
+2. Kalau sementara, kira-kira kapan dibuka lagi?
+3. Apakah hasil final (snapshot) tetap bisa dilihat setelah ini?
+
+Saya juga siap bantu kalau butuh masukan soal pencegahan skor
+palsu (misalnya verifikasi timing di server).
+
+Terima kasih.
+---
+
+Tips:
+  • Satu issue saja, jangan spam.
+  • Jangan pakai CAPS LOCK / nada menuntut.
+  • Jangan lampirkan skrip bot/cheat ke issue atau DM — itu bisa
+    langsung diblokir atau repo-nya di-report.
+
+
+════════════════════════════════════════════════════════════════
+JALUR 3 — EMAIL  (paling formal, jangan untuk hal sepele)
+════════════════════════════════════════════════════════════════
+
+Ke: bayunuratmaja13@gmail.com
+Subjek: [JEKETI RHYTHM] Pertanyaan soal leaderboard
+
+Isi: pakai template Jalur 1, tambahkan nama kamu di akhir.
+
+
+════════════════════════════════════════════════════════════════
+CARA "NEMPEL" DI GITHUB (kalau mau tetap lewat GitHub)
+════════════════════════════════════════════════════════════════
+
+  1. Buka profil: https://github.com/bayunuratmaja13
+  2. Klik "Follow"  -> supaya kamu gampang nemu akunnya lagi
+     (bukan cara kontak, cuma bookmark)
+  3. Masuk repo -> tab "Issues" -> "New issue"
+  4. Tulis pesan -> tulis  @bayunuratmaja13  di dalam pesan
+     -> dia dapat notifikasi karena di-mention
+  5. Klik "Submit new issue"
+
+Balasan akan muncul di halaman issue itu (dan di email kamu kalau
+notifikasi GitHub aktif).
+
+
+════════════════════════════════════════════════════════════════
+ETIKA SINGKAT
+════════════════════════════════════════════════════════════════
+
+  • Ini game fanmade buatan satu orang. Sopan = dibalas.
+  • Tanya "kenapa ditutup" itu wajar. Menuntut dibuka lagi = tidak.
+  • Jangan kirim kode bot/autoplay ke dia dalam bentuk apa pun.
+  • Kalau tidak dibalas dalam ~1 minggu, jangan follow-up berkali-kali.

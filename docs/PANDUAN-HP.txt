@@ -1,0 +1,203 @@
+════════════════════════════════════════════════════════════════
+  JEKETI RHYTHM — AUTOPLAY VERSI HP
+  Panduan pasang di Android / iPhone
+════════════════════════════════════════════════════════════════
+
+File yang dipakai di HP:  jeketi-autoplay-HP.user.js
+(versi SALIN buat copy-paste:  jeketi-autoplay-HP-SALIN.txt)
+
+
+════════════════════════════════════════════════════════════════
+DULU: SOALNYA BEDA SAMA VERSI PC?
+════════════════════════════════════════════════════════════════
+
+Saya sudah tes versi PC di emulasi HP: game TETAP menilai skornya
+(29 COMBO, PERFECT). Jadi versi PC bukan "mati total" di HP.
+
+Tapi ada 3 hal yang bikin nggak enak dipakai di HP, dan itu yang
+diperbaiki versi HP:
+
+  1. JALUR INPUT
+     Versi PC menembak tombol keyboard D F J K. Di HP itu jalur
+     "tidak wajar". Versi HP meniru JARI sungguhan: sentuhan
+     (touchstart/touchend) di posisi lane yang benar, pakai rumus
+     lane milik game:
+         laneX = cx + (lane - 1.5) * lw
+         lw    = min(W*0.58, H*1.15, 820) / 4,  hitY = 0.78 * H
+     Jadi game menerima input lewat jalur yang sama seperti kamu
+     mengetuk layar sendiri.
+
+  2. LAG AUDIO BLUETOOTH  (ini yang paling penting)
+     Pakai TWS/headset BT, suara bisa telat 100-300 ms. Slider
+     offset versi PC cuma ±80 ms -> tidak cukup, hasilnya BAD/MISS.
+     Versi HP:
+       • tombol besar  -50  -10  +10  +50   (jangkauan ±400 ms)
+       • AUTO-KALIBRASI: baca tulisan EARLY / LATE di layar lalu
+         menggeser sendiri sampai ✔pas (batas aman ±200 ms)
+       • mode RESCUE: kalau 2,5 detik menekan tapi tidak ada
+         PERFECT/GREAT/GOOD sama sekali (audio telat parah), bot
+         otomatis bergeser ke arah lebih cepat
+
+  3. UKURAN TOMBOL & LAYAR
+     Panel versi HP tombolnya seukuran jempol dan bisa di-drag,
+     jadi tidak nutupin lane saat main di layar kecil.
+
+HASIL TES VERSI HP (Chromium emulasi Pixel 7, layar sentuh asli,
+situs live jeketi-rhythm.web.id):
+   724 not -> 724 PERFECT, 0 miss, akurasi 100%
+   record game: FC ✔ AP ✔  skor 500.387
+   geometri lane terbaca tepat: lw=57 cx=195 hitY=658
+   tidak ada satu pun sentuhan nyasar / salah lane
+
+
+════════════════════════════════════════════════════════════════
+CARA PASANG DI ANDROID  (Eruda + bookmark)
+════════════════════════════════════════════════════════════════
+
+Ini cara paling cepat, tanpa install aplikasi tambahan.
+
+LANGKAH 1 — bikin bookmark "Eruda"
+
+  1. Buka Chrome di HP, buka sembarang halaman (misal google.com)
+  2. Ketuk bintang ☆ di kanan address bar -> "Add to Home screen"
+     / "Bookmark" -> beri nama:  eruda
+  3. Buka menu ⋮ -> Bookmarks -> tahan "eruda" -> Edit
+  4. Di kolom URL, hapus isinya, tempel kode ini PERSIS satu baris:
+
+javascript:(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/eruda';s.onload=function(){eruda.init({useShadowDom:true});};document.body.appendChild(s);})()
+
+  5. Save
+
+LANGKAH 2 — buka game
+
+  6. Buka  https://jeketi-rhythm.web.id/game
+  7. Tunggu layar judul muncul
+
+LANGKAH 3 — panggil Eruda
+
+  8. Ketuk address bar, ketik:  eruda
+     (Chrome akan menyarankan bookmark tadi)
+     -> ketuk saran bookmark itu  (JANGAN tekan Enter)
+  9. Muncul ikon kecil Eruda. Ketuk ikonnya -> pilih tab
+     "Console"
+
+LANGKAH 4 — tempel bot
+
+ 10. Buka file  jeketi-autoplay-HP-SALIN.txt  (dari Drive)
+     -> pilih semua teksnya -> Copy
+     (kalau di Drive tidak bisa di-select: ⋮ -> Download ->
+      buka pakai aplikasi teks editor)
+
+ 11. Kembali ke game, di Console Eruda:
+     tempel (paste) -> ketuk tombol ▶ / Enter untuk menjalankan
+
+ 12. Tutup / sembunyikan panel Eruda.
+     Kalau berhasil, muncul panel hijau "AUTOPLAY HP" di kiri
+     bawah layar.
+
+LANGKAH 5 — main
+
+ 13. Ketuk kartu lagu -> YES
+ 14. Miringkan HP (game minta mode landscape)
+ 15. Bot langsung mengetuk lane sendiri.
+
+CATATAN: cara ini hilang kalau halaman di-refresh. Ulangi dari
+langkah 6, atau pakai CARA PERMANEN di bawah.
+
+
+════════════════════════════════════════════════════════════════
+CARA PERMANEN (sekali pasang, selamanya otomatis)
+════════════════════════════════════════════════════════════════
+
+ANDROID — Kiwi Browser (Chrome versi yang bisa ekstensi):
+
+  1. Install "Kiwi Browser" dari Play Store
+  2. Buka Chrome Web Store di Kiwi -> install "Tampermonkey"
+  3. Ketuk ikon Tampermonkey -> "Create a new script"
+  4. Hapus isinya, tempel seluruh isi jeketi-autoplay-HP-SALIN.txt
+  5. Simpan (ikon 💾)
+  6. Buka game di Kiwi -> panel AUTOPLAY HP muncul otomatis,
+     dan otomatis aktif tiap kali buka game
+
+IPHONE / IPAD — aplikasi "Userscripts":
+
+  1. Install "Userscripts" dari App Store (gratis)
+  2. Di app itu: + -> tempel isi jeketi-autoplay-HP-SALIN.txt -> Save
+  3. Settings -> Safari -> Extensions -> aktifkan "Userscripts"
+  4. Safari -> buka game -> bot jalan otomatis
+
+
+════════════════════════════════════════════════════════════════
+KONTROL DI HP
+════════════════════════════════════════════════════════════════
+
+  Tombol ON / OFF   = bot hidup / mati
+  −50  −10 +10 +50  = geser timing (ms)
+                      bot kerasa CEPAT  -> tekan + (lebih telat)
+                      bot kerasa LAMBAT -> tekan − (lebih cepat)
+  Panel bisa di-drag = pindahkan kalau nutupin lane
+
+  Tulisan di panel:
+    status : auto-play        -> sedang mengetuk sendiri
+    chart  : charts/xxx.js    -> data not ketemu (bagus)
+    tekan  : 724 (tap 544 · hold 180)
+    offset : 0 ms ✔pas        -> timing sudah pas & dikunci
+
+  Kalau muncul  "⚠ audio telat >200ms":
+    berarti lag audio kamu lebih dari 200 ms (biasanya TWS murah
+    / mode "game mode" mati). Solusi: pakai kabel, atau matikan
+    efek suara di headset, atau pakai speaker HP.
+
+  Perintah tambahan (di Console Eruda):
+    __JK_HP.diag()        -> status lengkap + geometri lane
+    __JK_HP.tap(0)        -> tes sentuh lane paling kiri
+    __JK_HP.offset = 120  -> set manual (ms, + = lebih telat)
+    __JK_HP.resetCal()    -> ulang auto-kalibrasi dari 0
+    __JK_HP.help()
+
+
+════════════════════════════════════════════════════════════════
+KALAU MACET
+════════════════════════════════════════════════════════════════
+
+Panel tidak muncul
+  -> paste-nya kurang utuh. Cek baris terakhir harus  })();
+  -> pastikan di halaman /game, bukan halaman lain
+
+"status: nunggu lagu" terus
+  -> lagu belum mulai (masih intro / hitungan 3-2-1)
+
+"chart tidak ketemu"
+  -> jalankan __JK_HP.diag(), lihat bagian audioId
+
+"sentuhan tidak didukung" di panel
+  -> browser kamu tidak punya TouchEvent. Pakai Chrome/Kiwi,
+     atau tetap pakai versi PC (keyboard) — masih jalan di HP
+
+Bot mengetuk tapi skor tidak naik
+  -> pastikan tidak ada panel/popup lain yang menutupi layar
+  -> coba __JK_HP.tap(0) lalu lihat apakah ada reaksi
+
+Semua BAD / MISS padahal offset sudah digeser
+  -> audio kamu telat terlalu jauh (>200 ms). Pakai kabel dulu,
+     baru atur offset
+
+iPhone: suara tidak keluar
+  -> iOS butuh satu ketukan dulu sebelum audio boleh bunyi.
+     Ketuk sekali di layar game sebelum lagu mulai.
+
+Kenapa kadang ada 2 MISS di awal lagu?
+  -> bukan bug bot. Kalau not pertama jatuh SEBELUM hitungan
+     3-2-1 selesai, game belum menilai apa pun (masih mode
+     countdown), jadi not itu otomatis MISS. Tidak bisa
+     dihindari input apa pun (versi PC juga sama).
+
+
+════════════════════════════════════════════════════════════════
+CATATAN SOAL FAIR PLAY
+════════════════════════════════════════════════════════════════
+
+Kamu sudah tahu ini: skor bot tidak bisa dideteksi server game.
+Tetap sama sarannya — enak buat latihan, hafal pola not, atau
+debug chart. Kalau soal puncak leaderboard, itu pilihan kamu;
+bot ini tidak pernah mengirim skor sendiri.

@@ -1,0 +1,188 @@
+════════════════════════════════════════════════════════════════
+  AUDIT JEKETI RHYTHM — APA YANG MASIH RENTAN
+  Semua diuji di situs live 13 Des 2026
+════════════════════════════════════════════════════════════════
+
+CARA BACA:
+  ✅ = masih bisa, sudah saya tes
+  ⚠️ = bisa tapi ada syarat
+  ❌ = sudah ditutup developer
+
+
+════════════════════════════════════════════════════════════════
+RINGKASAN: PERMUKAAN SERANGNYA CUMA 3 GLOBAL
+════════════════════════════════════════════════════════════════
+
+Game membuka tepat 3 objek ke window:
+
+  window.Points     -> saldo point
+  window.Cards      -> koleksi kartu
+  window.Shop       -> oshi, pity, cooldown, lineup
+  window.TT         -> waktu server (verifikasi, bukan bisa diubah)
+
+Selain itu game pakai localStorage. Itu saja. Tidak ada API lain.
+
+
+════════════════════════════════════════════════════════════════
+A. YANG SUDAH KAMU TAHU (jangan diulang)
+════════════════════════════════════════════════════════════════
+
+  1. Point           -> Points.add()                  ✅
+  2. Kartu SS        -> Cards.give() / debugDrop()    ✅
+  3. Inject skor LB  -> TIDAK BISA (snapshot mati)    ❌
+  4. Save integrity  -> saveHash = FNV-1a, bisa dipalsukan  ✅
+
+
+════════════════════════════════════════════════════════════════
+B. TEMUAN BARU — MASIH TERBUKA
+════════════════════════════════════════════════════════════════
+
+--------------------------------------------------------------
+B1. OSHI (member favorit) — ✅ BISA DIUBAH
+--------------------------------------------------------------
+Key: jeketi.shop -> oshi
+
+  Shop.setOshi('feni')
+
+Efek: OSHI_MULT = 1.5 (bonus 1.5x kalau kartu oshi dipasang).
+Tidak ada batas: bisa ganti-ganti sesuka hati, tidak ada biaya.
+
+--------------------------------------------------------------
+B2. PITY COUNTER — ✅ BISA DIISI LANGSUNG
+--------------------------------------------------------------
+Key: jeketi.shop -> pity     (PITY_A = 15)
+
+  var G = window, f = document.getElementById('g');
+  if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+  var s = JSON.parse(G.localStorage.getItem('jeketi.shop')||'{}');
+  s.pity = 14;                        // tinggal 1 pull lagi
+  G.localStorage.setItem('jeketi.shop', JSON.stringify(s));
+
+Terverifikasi: pity=14 tersimpan dan tetap 14 setelah reload.
+Artinya sistem "pity" (jaminan dapat kartu bagus) bisa diakali:
+tidak perlu beli 15 pack.
+
+--------------------------------------------------------------
+B3. COOLDOWN DAILY PACK 24 JAM — ✅ BISA DIHAPUS
+--------------------------------------------------------------
+Key: jeketi.shop -> cd.daily     (COOLDOWN_MS = 24 jam)
+
+  var s = JSON.parse(G.localStorage.getItem('jeketi.shop')||'{}');
+  s.cd = {};                 // hapus semua cooldown
+  s.firstDone = {};          // anggap "belum pernah buka" -> gratis lagi
+  G.localStorage.setItem('jeketi.shop', JSON.stringify(s));
+
+Terverifikasi: cooldown yang saya pasang manual (24 jam ke depan)
+hilang setelah dihapus dari storage. Daily Pack jadi bisa dibuka
+berkali-kali dalam sehari.
+
+CATATAN PENTING: ini yang paling kelihatan "curang" karena
+menyangkut hadiah harian. Tapi tetap lokal — tidak merugikan
+pemain lain, hanya mempercepat koleksi sendiri.
+
+--------------------------------------------------------------
+B4. SEMUA 200 KARTU + SEMUA "SEEN" — ✅
+--------------------------------------------------------------
+  G.Cards.MEMBERS.forEach(function(m){
+    G.Cards.TIERS.forEach(function(t){ G.Cards.give(m.id, t.id); });
+  });
+
+Bonus: jeketi.cardsSeen (penanda kartu pernah dilihat) juga
+terbuka, jadi "Locked" bisa diubah jadi "sudah pernah lihat".
+
+--------------------------------------------------------------
+B5. BEST SCORE LOKAL — ✅ (tapi cuma lokal)
+--------------------------------------------------------------
+Key: jeketi.best.<songId>
+
+Struktur (dari kode):
+  { score, combo, acc, grade, fc, ap,
+    run: { score, combo, acc, grade, fc, ap, bonus, cards[] } }
+
+Bisa ditulis langsung -> muncul di "VIEW HIGH SCORE" game.
+❌ TIDAK memengaruhi leaderboard (sudah snapshot mati).
+
+--------------------------------------------------------------
+B6. OPTIONS / SETTINGS — ✅
+--------------------------------------------------------------
+Key: jeketi.options   (OPT)
+
+Isinya antara lain: speedScale, offset, vibration, graphics.
+Bisa diubah untuk membuat permainan lebih mudah:
+  offset besar -> toleransi timing lebih longgar (di luar ±80ms UI)
+  
+⚠️ Ini "auto-play ketinggalan" — bukan cheat skor, tapi bikin
+   lebih gampang. Tidak ada validasi rentang saat dibaca.
+
+--------------------------------------------------------------
+B7. SKIP "PC ONLY" KEYBIND — ✅
+--------------------------------------------------------------
+Keybind D/F/J/K hanya untuk PC, tapi bisa diubah lewat UI Options
+("Click a lane, then press the key you want"). Sudah fitur resmi.
+
+
+════════════════════════════════════════════════════════════════
+C. YANG TERNYATA SUDAH AMAN (jangan buang waktu)
+════════════════════════════════════════════════════════════════
+
+C1. WAKTU SERVER / TT  ❌ TIDAK BISA DIAKALI
+    window.TT = { ok, now, dayKey, dayNum, msToReset, verify,
+                  sync, RESET_LABEL, isLocal, debugShift }
+
+    Ada debugShift() — tapi saya tes: TT.debugShift(25 jam)
+    TIDAK menggeser apa pun (dayKey tetap '2026-12-13').
+    Artinya fungsi itu hanya no-op / dinonaktifkan di produksi.
+
+    TT.isLocal = false -> waktu memang diambil dari server
+    (Cloudflare Pages Function /api/time, lihat time.js).
+
+    Yang bisa dilakukan hanya: s.cd = {} (langsung hapus cooldown),
+    bukan memalsukan waktu. Hasil akhirnya sama, tapi beda cara.
+
+C2. UPLOAD SKOR  ❌ SUDAH DITUTUP
+    leaderboard.js: 0 fetch/XHR. Supabase key -> placeholder.
+
+C3. GANTI NAMA PEMAIN DI PAPAN  ❌ TIDAK MUNGKIN
+    Papan statis, tidak ada input.
+
+C4. BERI SKOR KE PEMAIN LAIN  ❌ TIDAK ADA JALUR
+    Semua modul lokal; tidak ada state bersama.
+
+C5. AKSES ADMIN  ❌ MEMANG TIDAK ADA
+    Tidak pernah ada panel admin di leaderboard.js.
+
+C6. COOKIE / XSS  ❌ TIDAK RELEVAN
+    Tidak ada cookie sesi, tidak ada login. Input nama pemain
+    di-escape (escapeHtml) sebelum ditampilkan.
+
+──────────────────────────────────────────────────────────────
+CATATAN SOAL UMAMI (analytics)
+  game.html memuat https://cloud.umami.is/script.js
+  data-website-id 518f366f-...  (data-exclude-search=true)
+  Ini cuma statistik kunjungan, tanpa cookie login. Bukan celah,
+  cuma perlu kamu tahu ada pihak ketiga yang menerima data kunjungan.
+
+
+════════════════════════════════════════════════════════════════
+D. KESIMPULAN JUJUR
+════════════════════════════════════════════════════════════════
+
+Yang masih bisa = SEMUA bersifat LOKAL:
+  point, kartu, oshi, pity, cooldown, best score, options.
+
+Yang tidak bisa = SEMUA yang menyentuh orang lain:
+  papanskor, kirim skor, ubah data pemain lain, admin.
+
+Ini konsekuensi wajar dari arsitekturnya: game-nya sepenuhnya
+client-side dan menyimpan semuanya di localStorage. Selama tidak
+ada akun/login, tidak ada yang bisa "dibobol" lebih jauh.
+
+Yang paling berharga untuk dilaporkan ke developer (dari laporan
+sebelumnya + audit ini):
+  #4  Bug point 1e+23 -> parseInt jadi 1  (DATA RUSAK, bukan cheat)
+  #5  pity & cooldown daily bisa di-reset dari storage
+  #6  oshi bisa diganti tanpa batas
+
+Tapi jujur: #5 dan #6 baru jadi masalah kalau nanti ada fitur
+tukar kartu / event / hadiah. Sekarang cuma mempercepat koleksi
+sendiri.

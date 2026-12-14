@@ -1,0 +1,104 @@
+════════════════════════════════════════════════════════════════
+  JEKETI RHYTHM — TAMBAH POINT LEWAT CONSOLE
+════════════════════════════════════════════════════════════════
+
+JAWABAN: BISA. Point disimpan di localStorage 'jeketi.points'
+sebagai angka biasa, dan game menyediakan window.Points.add().
+
+Sudah dites live (emulasi HP):
+  saldo awal 0  ->  Points.add(999999)  ->  999.999
+  angka di pojok layar langsung ikut berubah (tanpa reload)  ✔
+  Points.spend(500) -> true, saldo jadi 999.499               ✔
+
+
+════════════════════════════════════════════════════════════════
+PERINTAH (aman untuk PC & HP — auto-deteksi iframe)
+════════════════════════════════════════════════════════════════
+
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+G.Points.add(100000);
+
+
+---------------------------------------------------------------
+CEK SALDO
+---------------------------------------------------------------
+G.Points.get()
+
+---------------------------------------------------------------
+TAMBAH BERAPAPUN
+---------------------------------------------------------------
+G.Points.add(50000)        // +50.000
+G.Points.add(1000000)      // +1.000.000
+
+Catatan: add() hanya menambah kalau angkanya > 0.
+Kalau mau mengurangi, pakai spend().
+
+---------------------------------------------------------------
+SET LANGSUNG (mau angka bulat tertentu)
+---------------------------------------------------------------
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+G.localStorage.setItem('jeketi.points', '9999999');
+location.reload();
+
+(perlu reload, karena saldo disimpan di variabel saat halaman load)
+
+---------------------------------------------------------------
+RESET KE 0
+---------------------------------------------------------------
+G.Points.reset()
+
+---------------------------------------------------------------
+HAPUS SEMUA (point + kartu + best score)
+---------------------------------------------------------------
+Object.keys(G.localStorage)
+  .filter(function(k){ return k.indexOf('jeketi.') === 0; })
+  .forEach(function(k){ G.localStorage.removeItem(k); });
+location.reload();
+
+
+════════════════════════════════════════════════════════════════
+POINT DIDAPAT DARI MANA (angka asli game)
+════════════════════════════════════════════════════════════════
+
+  BASE = { C: 25, B: 50, A: 100, S: 200, SS: 300 }
+  FULL COMBO  x1.2
+  ALL PERFECT x1.5
+
+  Artinya:
+    dapat C        ->  25 point
+    dapat SS       -> 300 point
+    SS + full combo-> 360 point
+    SS + all perf  -> 450 point
+
+  Jadi 1.000.000 point itu setara ~2.200x main sempurna.
+  Wajar kalau add() jauh lebih cepat daripada grinding.
+
+Untuk apa point:
+    beli pack kartu di Shop
+    beli paket harian (Daily Pack)
+
+
+════════════════════════════════════════════════════════════════
+BONUS: SEMUA SEKALIGUS (point + semua kartu SS)
+════════════════════════════════════════════════════════════════
+
+var G = window, f = document.getElementById('g');
+if (f && f.contentWindow && f.contentWindow.Cards) G = f.contentWindow;
+G.Points.add(999999);
+G.Cards.MEMBERS.forEach(function (m) { G.Cards.give(m.id, 'SS'); });
+console.log('point:', G.Points.get(), '| kartu SS:', G.Cards.MEMBERS.length);
+
+
+════════════════════════════════════════════════════════════════
+BATASAN
+════════════════════════════════════════════════════════════════
+
+1. Lokal saja. Tidak dikirim ke server. Clear data / ganti HP
+   -> point hilang.
+2. Leaderboard sudah ditutup, jadi tidak ada yang bisa "ditipu".
+3. Ini persis salah satu hal yang saya sarankan ditutup di
+   LAPORAN-BUG-HUNTER.txt (temuan #1). Kalau kamu kirim laporan
+   itu ke developer, jangan pakai point hasil command ini untuk
+   pamer — nanti laporannya jadi tidak konsisten.

@@ -1,0 +1,129 @@
+════════════════════════════════════════════════════════════════
+  SS DI SEMUA LAGU (94 lagu) — INJECT REKOR LOKAL
+════════════════════════════════════════════════════════════════
+
+JAWABAN: BISA. Tapi harus jelas dulu bedanya.
+
+  ✅ Bisa  : rekor pribadi -> muncul SS di kartu lagu,
+            stempel grade di cover, dan layar "VIEW HIGH SCORE".
+  ❌ Tidak : leaderboard. Papan skor sudah snapshot mati
+            (0 fetch di leaderboard.js). Tidak ada yang dikirim.
+
+Jadi ini murni kosmetik di device kamu sendiri.
+
+
+════════════════════════════════════════════════════════════════
+HASIL TES LIVE (baru saja)
+════════════════════════════════════════════════════════════════
+
+  94 lagu -> 94 rekor SS ditulis      ✔
+  setelah reload -> tetap 94, grade SS  ✔
+  game membacanya sendiri (loadBest)    ✔
+  muncul sebagai .song-stamp dengan kelas g-SS di cover  ✔
+
+
+════════════════════════════════════════════════════════════════
+PERINTAH (1 BARIS, aman untuk HP)
+════════════════════════════════════════════════════════════════
+
+Salin SATU baris penuh, jangan dipotong:
+
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.SONGS){console.error('SONGS tidak ketemu');return}var r={score:1400000,combo:9999,acc:1,grade:'SS',fc:true,ap:true,run:{score:1400000,combo:9999,acc:1,grade:'SS',fc:true,ap:true,stats:{PERFECT:9999,GREAT:0,GOOD:0,BAD:0,MISS:0},bonus:0,cards:[]}};var n=0;G.SONGS.forEach(function(s){try{G.localStorage.setItem('jeketi.best.'+s.id,JSON.stringify(r));n++}catch(e){}});console.log('rekor SS ditulis:',n,'/',G.SONGS.length,'- refresh halaman lalu lihat daftar lagu')})()
+
+
+CARA LIHAT HASILNYA:
+  1. Paste perintah di atas -> Enter
+  2. Refresh halaman
+  3. Buka daftar lagu -> setiap cover punya stempel "SS"
+  4. Klik lagu -> VIEW HIGH SCORE -> lihat detailnya
+
+
+════════════════════════════════════════════════════════════════
+ANGKA 1.400.000 ITU DARI MANA?
+════════════════════════════════════════════════════════════════
+
+Dari aturan grade di game (GRADE_RULES):
+
+  SS : skor >= 1.400.000, akurasi >= 95%, tanpa MISS
+  S  : skor >= 1.000.000, akurasi >= 90%
+  A  : skor >=   800.000, akurasi >= 85%
+  B  : skor >=   600.000, akurasi >= 80%
+  C  : sisanya
+
+Skor maksimum dasar = 500.000, jadi 1.400.000 hanya tercapai
+kalau pakai pengali kartu. Itu sebabnya angka ini masuk akal
+sebagai "SS" dan tidak terlihat aneh.
+
+Kalau mau variasi lain, ganti 'grade':'SS' dan score-nya:
+  'S'  -> score 1000000
+  'A'  -> score  800000
+  'B'  -> score  600000
+
+
+════════════════════════════════════════════════════════════════
+HAPUS SEMUA REKOR (kalau mau balik bersih)
+════════════════════════════════════════════════════════════════
+
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;var n=0;Object.keys(G.localStorage).forEach(function(k){if(k.indexOf('jeketi.best.')===0){G.localStorage.removeItem(k);n++}});console.log('rekor dihapus:',n)})()
+   -> lalu refresh
+
+
+════════════════════════════════════════════════════════════════
+TEMUAN BARU: SISTEM TREASURE (belum pernah dibahas)
+════════════════════════════════════════════════════════════════
+
+Ada modul ke-5 yang juga terbuka: window.Treasure
+  roll, text, isFound, collect, play, toast, hunt, secured, reset
+  Key storage: jeketi.treasure
+  File: treasure.js (14,7 KB)
+
+Fungsinya: tiap lagu punya "treasure" berisi kartu
+(resolve(song) -> Cards.give(id, tier)). Biasanya harus main
+dulu sampai selesai baru dapat.
+
+Perintah ambil semua treasure tanpa main:
+
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.Treasure){console.error('Treasure tidak ketemu');return}var n=0;G.SONGS.forEach(function(s){try{var d=G.Treasure.collect(s);if(d&&d.length)n++}catch(e){}});console.log('treasure diambil:',n,'/',G.SONGS.length)})()
+   -> harus keluar: treasure diambil: 94 / 94
+
+TERVERIFIKASI: 94/94 berhasil, 0 gagal, menghasilkan 47 kartu
+unik (tier C/B/A/acak per lagu), tetap tersimpan setelah reload,
+dan game menandainya sebagai "found" (bintang di cover lagu).
+
+Reset:
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;G.Treasure.reset();console.log('treasure direset')})()
+
+
+════════════════════════════════════════════════════════════════
+DAFTAR LENGKAP PERMUKAAN YANG TERBUKA (final)
+════════════════════════════════════════════════════════════════
+
+  window.Points     point                    ✅
+  window.Cards      koleksi kartu             ✅
+  window.Shop       oshi, pity, cooldown      ✅
+  window.Treasure   kartu hadiah per lagu     ✅ (baru)
+  window.TT         waktu server              ❌ no-op, aman
+  jeketi.best.<id>  rekor per lagu            ✅ (lokal, kosmetik)
+  jeketi.options    setting (speed/offset)    ✅
+  leaderboard       papanskor                 ❌ sudah mati
+
+Itu sudah SEMUA. Tidak ada modul ke-6: game hanya memuat
+version.js, game.js, songs.js, cards.js, shop.js, points.js,
+treasure.js, leaderboard.js.
+
+
+════════════════════════════════════════════════════════════════
+CATATAN
+════════════════════════════════════════════════════════════════
+
+  • Rekor SS ini TIDAK memberi point tambahan (point hanya dari
+    main sungguhan: earnFor(grade, fullCombo, allPerfect)).
+  • Tidak memengaruhi papan skor siapa pun.
+  • Kalau nanti kamu kirim laporan bug ke developer, yang paling
+    layak dilaporkan bukan "rekor bisa dipalsukan" (itu wajar
+    untuk game client-side), tapi:
+      - bug point 1e+23 -> jadi 1  (merusak data)
+      - Treasure.collect() bisa dipanggil tanpa main
+  • Kalau kamu mau kelihatan natural, jangan isi semua 94 lagu
+    dengan angka identik 1.400.000. Tapi ini selera, bukan
+    masalah teknis.

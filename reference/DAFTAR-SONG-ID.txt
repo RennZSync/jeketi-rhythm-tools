@@ -1,0 +1,105 @@
+════════════════════════════════════════════════════════════════
+  JEKETI RHYTHM — DAFTAR SONG ID (91 lagu)
+  sumber: songs.js (window.SONGS)
+  dipakai untuk: jeketi.best.<song_id>, charts/, music/, images/
+════════════════════════════════════════════════════════════════
+
+  1. ayo_senyumlah                          | Ayo Senyumlah — JKT48
+  2. wakaka_people                          | WAKAKA People — JKT48 Team Dream
+  3. 12_seconds                             | 12 Seconds — JKT48 Team Love
+  4. dekat_namun_jauh                       | Dekat Namun Jauh — JKT48 Team Passion
+  5. bagai_cinta_pertama                    | Bagai Cinta Pertama — JKT48 Trainee
+  6. jurus_rahasia_teleport_revoice         | Jurus Rahasia Teleport — JKT48 REVOICE
+  7. refrain_penuh_harapan_revoice          | Refrain Penuh Harapan — JKT48 REVOICE
+  8. seesaw_game_penuh_air_mata_revoice     | Seesaw Game Penuh Air Mata — JKT48 REVOICE
+  9. kamulah_yang_memberi_tahu_aku          | Kamulah yang Memberitahu Aku — JKT48 REVOICE
+ 10. pujangga_revoice                       | Ku Tak Pantas jadi Seorang Pujangga Cinta — JKT48 REVOICE
+ 11. dai_dai_dai                            | Dai Dai Dai — JKT48
+ 12. onyx                                   | Onyx — JKT48
+ 13. raja_hati                              | Raja Hati — JKT48
+ 14. sahabat_atau_cinta                     | Sahabat atau Cinta — JKT48
+ 15. percik_kecil                           | Percik Kecil — Bernadya, JKT48
+ 16. oh_my_pumpkin                          | Oh my pumpkin! — JKT48
+ 17. go_and_fight                           | GO AND FIGHT! — JKT48
+ 18. kusuka_hari_minggu                     | Kusuka Hari Minggu — Ella JKT48, Pia
+ 19. bibir_yang_telah_dicuri                | Bibir yang Telah Dicuri — JKT48
+ 20. kusangatsuka                           | #KuSangatSuka — JKT48
+ 21. ingatan_kosmos                         | Ingatan Kosmos — JKT48
+ 22. laptime_masa_remaja                    | LapTime Masa Remaja — JKT48
+ 23. belalang_yang_membangkang              | Belalang yang Membangkang — JKT48
+ 24. magic_hour                             | Magic Hour — JKT48
+ 25. langit_biru_cinta_searah               | Langit Biru Cinta Searah — JKT48
+ 26. must_be_now                            | Must Be Now — JKT48
+ 27. apa_yang_sang_gadis_perbuat_di_musim_panas | Apa yang Sang Gadis Perbuat di Musim Panas — JKT48
+ 28. eureka_milik_kita                      | Eureka Milik Kita — JKT48
+ 29. jiwaru_days                            | Jiwaru Days — JKT48
+ 30. green_flash                            | Green Flash — JKT48
+ 31. better                                 | Better — JKT48
+ 32. seventeen                              | Seventeen — JKT48
+ 33. aitakatta                              | Aitakatta — JKT48
+ 34. sayonara_crawl                         | Sayonara Crawl — JKT48
+ 35. kebun_binatang_saat_hujan              | Kebun Binatang Saat Hujan — JKT48
+ 36. punkish                                | Punkish — JKT48V
+ 37. heart_gata_virus                       | Heart Gata Virus — JKT48V
+ 38. Ponytail_dan_Shu-Shu                   | Ponytail dan Shu-Shu — JKT48
+ 39. masa_depan_yang_menyilaukan_mata       | Masa Depan yang Menyilaukan Mata — JKT48
+ 40. benang_sari_putik_dan_kupu_kupu_malam  | Benang Sari, Putik, dan Kupu Kupu Malam — JKT48
+ 41. dialog_dengan_kenari                   | Dialog dengan Kenari — JKT48
+ 42. only_today                             | Only Today (New Era Version) — JKT48
+ 43. 109_marukyuu                           | 109 Marukyuu — JKT48
+ 44. flying_high                            | Flying High — JKT48
+ 45. cara_ceroboh_untuk_mencinta            | Cara Ceroboh Untuk Mencinta — JKT48
+ 46. cara_meminum_ramune                    | Cara Meminum Ramune — JKT48
+ 47. balerina_dalam_sepi                    | Balerina dalam Sepi — JKT48
+ 48. burung_unta_si_pembohong               | Burung Unta si Pembohong — JKT48
+ 49. finland_miracle                        | Finland Miracle — JKT48
+ 50. rapsodi                                | Rapsodi — JKT48
+ 51. menanti                                | Menanti — JKT48
+ 52. sweet___bitter                         | Sweet & Bitter — JKT48
+ 53. relax                                  | Relax! — JKT48
+ 54. bukan_alpukat                          | Bukan Alpukat... — JKT48
+ 55. fajar_sang_idola                       | Fajar Sang Idola — JKT48
+ 56. bersama_sama_semuanya                  | Bersama-sama Semuanya — JKT48
+ 57. sobakasu_no_kiss                       | Sobakasu no Kiss — JKT48
+ 58. high_tension                           | High Tension — JKT48
+ 59. kenyataan_yang_ternoda                 | Kenyataan yang Ternoda — JKT48
+ 60. after_rain                             | After Rain — JKT48
+ 61. musim_yang_selanjutnya                 | Musim yang Selanjutnya — JKT48
+ 62. everyday_kachuusha                     | Everyday, Kachuusha — JKT48
+ 63. seesaw_game_penuh_air_mata             | Seesaw Game Penuh Air Mata — JKT48
+ 64. uza                                    | UZA — JKT48
+ 65. saka_agari                             | Saka Agari — JKT48
+ 66. balada_serangga                        | Balada Serangga — JKT48
+ 67. to_be_continued                        | To be continued — JKT48
+ 68. telapak_tangan                         | Telapak Tangan — JKT48
+ 69. dirimu_melody                          | Dirimu Melody — JKT48
+ 70. cinta_pertama                          | Cinta Pertama di Jam 7 Lewat 12 — JKT48
+ 71. sungai_impian                          | Sungai Impian — JKT48
+ 72. pesawat_kertas_365_hari                | Pesawat Kertas 365 Hari — JKT48
+ 73. persentase_meteor                      | Persentase Meteor — JKT48
+ 74. sambil_menggandeng_erat_tanganku       | Sambil Menggandeng Erat Tanganku — JKT48
+ 75. arah_sang_cinta_dan_balasannya         | Arah Sang Cinta dan Balasannya — JKT48
+ 76. papan_penanda_isi_hati                 | Papan Penanda Isi Hati — JKT48
+ 77. sakura_no_hanabiratachi                | Sakura no Hanabiratachi — JKT48
+ 78. dua_orang_yang_terlarang               | Dua Orang yang Terlarang — JKT48
+ 79. beach_sandal                           | Beach Sandal — JKT48
+ 80. fortune_cookie_yang_mencinta           | Fortune Cookie yang Mencinta — JKT48
+ 81. baby_baby_baby                         | Baby! Baby! Baby! (Passionate Prayer Version) — JKT48
+ 82. bingo                                  | BINGO! — JKT48
+ 83. himawari                               | Himawari — JKT48
+ 84. river                                  | River — JKT48
+ 85. jejak_awan_pesawat                     | Jejak Awan Pesawat — JKT48
+ 86. cahaya_panjang                         | Cahaya Panjang — JKT48
+ 87. ekor_malaikat                          | Ekor Malaikat — JKT48
+ 88. jurus_rahasia_teleport                 | Jurus Rahasia Teleport — JKT48
+ 89. Heavy_Rotation                         | Heavy Rotation — JKT48
+ 90. overture                               | Overture — DJ Taz
+ 91. trisha_miaw                            | Ayo Senyumlah (Trisha Miaw Version) — Trisha JKT48
+
+CATATAN
+  • Key rekor lokal: jeketi.best.<song_id>   (contoh: jeketi.best.ayo_senyumlah)
+  • Chart: charts/<song_id>.js
+  • Audio: music/<song_id>.ogg
+  • Cover: images/<song_id>.webp
+  • Daftar ini bisa kamu baca sendiri di console:
+      SONGS.map(s => s.id).join('\n')

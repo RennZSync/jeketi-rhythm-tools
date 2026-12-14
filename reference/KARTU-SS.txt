@@ -1,0 +1,166 @@
+════════════════════════════════════════════════════════════════
+  JEKETI RHYTHM — AMBIL KARTU SS TANPA MAIN (via console)
+════════════════════════════════════════════════════════════════
+
+JAWABAN SINGKAT: BISA. Kartu itu cuma disimpan di localStorage
+browser kamu sendiri ('jeketi.cards'), tidak dicek ke server.
+Dan yang lebih penting: game-nya SENDIRI sudah menyiapkan fungsi
+khusus untuk ini -> window.Cards.give() dan Cards.debugDrop().
+
+Sudah saya tes di situs live (emulasi HP):
+  Cards.give('feni','SS')
+  -> tersimpan: {"feni:SS":{"n":1,"fresh":true}}
+  -> game membacanya: Cards.count('feni', tier SS) = 1  ✔
+
+
+════════════════════════════════════════════════════════════════
+ISI TIER DULU (biar tahu angkanya)
+════════════════════════════════════════════════════════════════
+
+  C   = Common         bonus skor +1%   jual 40
+  B   = Bronze         bonus skor +2%   jual 80
+  A   = Silver         bonus skor +5%   jual 180
+  S   = Radiant Gold   bonus skor +9%   jual 360
+  SS  = Dazzling Gold  bonus skor +14%  jual 720
+
+  Ada 40 member x 5 tier = 200 kartu total.
+  To combine: 2 -> 3 -> 4 -> 5 kartu sejenis
+  Bonus center slot lebih besar: +2/+4/+8/+14/+20%
+  Oshi multiplier: 1.5x
+  Team bonus: 3 kartu +3%, 4 kartu +5%, 5 kartu +8%
+
+
+════════════════════════════════════════════════════════════════
+CARA PAKAI  (buka Console dulu)
+════════════════════════════════════════════════════════════════
+
+PC    : F12 -> tab Console
+HP    : pakai panduan Eruda / Kiwi di PANDUAN-HP.txt
+
+---------------------------------------------------------------
+1) AMBIL 1 KARTU SS
+---------------------------------------------------------------
+Cards.give('feni', 'SS')
+
+
+---------------------------------------------------------------
+2) AMBIL SEMUA KARTU TIER TERTENTU (misal semua SS)
+---------------------------------------------------------------
+Cards.MEMBERS.forEach(m => Cards.give(m.id, 'SS'))
+
+Ganti 'SS' jadi 'S', 'A', 'B', atau 'C' kalau mau tier lain.
+
+
+---------------------------------------------------------------
+3) KOLEKSI PENUH — SEMUA 200 KARTU (C s/d SS semua member)
+---------------------------------------------------------------
+Cards.MEMBERS.forEach(m => Cards.TIERS.forEach(t => Cards.give(m.id, t.id)))
+
+Selesai dalam <1 detik. Kartu jadi "complete" semua.
+
+
+---------------------------------------------------------------
+4) BERI JUMLAH BANYAK (untuk coba-coba sistem combine)
+---------------------------------------------------------------
+Cards.MEMBERS.forEach(m => {
+  for (let i = 0; i < 5; i++) Cards.give(m.id, 'SS');
+});
+// tiap kartu jadi n=5 -> siap di-combine
+
+
+---------------------------------------------------------------
+5) CARA GAME-NYA SENDIRI (animasi "dapat kartu" muncul)
+---------------------------------------------------------------
+Cards.debugDrop('SS')        // acak member, tier SS, ada animasi
+Cards.debugDrop('SS', true)  // fullCombo = true
+
+Catatan: ini fungsi resmi di dalam game (namanya "debug"),
+jadi jelas memang disiapkan developer untuk dites.
+
+
+---------------------------------------------------------------
+6) CEK KOLEKSI
+---------------------------------------------------------------
+Cards.count('feni', Cards.tierIndex('SS'))   // berapa kartu SS Feni
+Cards.best('feni')                            // tier tertinggi Feni
+Cards.ownedIds()                              // semua member yg punya kartu
+Cards.MEMBERS.map(m => m.name)                // daftar 40 nama
+
+
+---------------------------------------------------------------
+7) HAPUS / RESET
+---------------------------------------------------------------
+localStorage.removeItem('jeketi.cards')   // hapus semua kartu
+location.reload()
+
+
+---------------------------------------------------------------
+8) BUKA LAYAR KARTU
+---------------------------------------------------------------
+Cards.showScreen()
+Cards.refresh()
+
+
+════════════════════════════════════════════════════════════════
+BONUS SKOR — INI YANG SEBENARNYA KAMU CARI
+════════════════════════════════════════════════════════════════
+
+Kartu cuma berguna kalau DIPASANG di slot sebelum main
+(screen "My Cards"). Alurnya: isi kartu -> buka My Cards ->
+pasang ke slot -> baru main.
+
+Ini menjelaskan angka skormu dulu:
+  base skor maksimum  = 500.000
+  skor kamu 1.576.220 = sekitar 3,15x lipat
+  -> kombinasi bonus kartu + center + oshi(1.5x) + team bonus
+
+Cek bonus yang bakal kamu dapat sebelum main:
+
+  Shop.beginRun()          // siapkan lineup
+  Shop.getRun()            // lihat {mult, bonus, cards}
+
+Contoh hasil kalau lineup penuh kartu bagus: mult bisa >3x.
+Itu sebabnya skor bisa tembus 1,5 juta tanpa skor dasarnya
+berubah sama sekali.
+
+
+════════════════════════════════════════════════════════════════
+BATASANNYA (penting, jangan sampai salah paham)
+════════════════════════════════════════════════════════════════
+
+1. CUMA DI BROWSER/DEVICE INI.
+   Kartu tidak diunggah ke server. Ganti HP / clear data ->
+   hilang. Fitur "SAVE DATA" (export/import) di Options bisa
+   dipakai untuk memindahkannya, tapi save itu punya "check"
+   (saveHash) -> kalau diedit manual, kemungkinan ditolak.
+
+2. TIDAK BISA DIPAKAI UNTUK LEADERBOARD LAGI.
+   Leaderboard sudah ditutup hari ini (lihat PESAN-KONTAK.txt).
+   Jadi tidak ada papan skor yang bisa "ditipu" dengan ini.
+
+3. SKOR TETAP HARUS DIMENANGKAN DI GAME.
+   Kartu hanya mengalikan skor. Kalau not-nya MISS, tetap MISS.
+   Jadi ini pengganda, bukan jalan pintas.
+
+4. TIDAK MERUSAK APA PUN.
+   Sistem combine/sell tetap jalan normal karena kartu masuk
+   lewat jalur resmi game (store, bukan ditembak langsung ke
+   localStorage).
+
+
+════════════════════════════════════════════════════════════════
+CATATAN JUJUR
+════════════════════════════════════════════════════════════════
+
+Fungsi Cards.debugDrop() ada di kode produksi, artinya developer
+sendiri menyiapkan jalur debug — jadi memakai Cards.give() bukan
+"membobol" apa pun, hanya memakai API yang memang dipublikasikan
+game ke window.
+
+Tapi tetap: ini mengubah koleksi yang normalnya butuh puluhan
+jam main. Kalau mau tetap fair, pakai langkah 1-2 untuk
+menyelamatkan satu-dua kartu favorit saja, bukan langkah 3.
+
+Untuk balapan skor, ini sudah tidak relevan karena leaderboard
+ditutup. Untuk main santai: kartu bagus bikin skor terasa
+memuaskan tanpa perlu grinding.

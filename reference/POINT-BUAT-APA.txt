@@ -1,0 +1,113 @@
+════════════════════════════════════════════════════════════════
+  POINT DI JEKETI RHYTHM BUAT APA?
+  (semua angka diambil dari packs.js & shop.js live)
+════════════════════════════════════════════════════════════════
+
+JAWABAN SINGKAT: CUMA UNTUK BELI PACK KARTU.
+
+Itu satu-satunya pemakaian. Tidak ada:
+  ❌ beli lagu        (94 lagu semuanya terbuka gratis)
+  ❌ beli karakter/member
+  ❌ beli "extra speed" / speed up
+  ❌ revive / lanjut setelah gagal
+  ❌ tukar ke uang / hadiah nyata
+  ❌ kosmetik / skin
+
+
+════════════════════════════════════════════════════════════════
+DAFTAR HARGA PACK (yang bisa dibeli pakai point)
+════════════════════════════════════════════════════════════════
+
+  Pack            Harga asli   Setelah diskon 0.52   Isi   Jaminan
+  ───────────────────────────────────────────────────────────────
+  Starter Pack         0              0               5    semua C (gratis sekali)
+  Daily Pack           0              0               5    gratis, 24 jam sekali
+  Standard Pack      1000            520              5    min 1 kartu B
+  Oshi Pack          1600            832              5    min 1 B + 50% oshi
+  Premium Pack       2400           1248              5    min 1 kartu A
+
+  CATATAN: harga di-shop dikali SALE = 0.52 (lagi diskon 48%).
+  Kalau SALE dikembalikan ke 1, harga balik ke angka asli.
+
+  Peluang isi pack:
+    Standard & Oshi : C 70%  | B 24% | A 6%
+    Premium         : C 35%  | B 45% | A 20%
+    Pity (PITY_A=15): kalau 15 pack tanpa A, dapat A dijamin
+
+
+════════════════════════════════════════════════════════════════
+BERAPA POINT YANG DIDAPAT DARI MAIN?
+════════════════════════════════════════════════════════════════
+
+  Grade hasil  ->  point dasar
+    C  ->  25
+    B  ->  50
+    A  -> 100
+    S  -> 200
+    SS -> 300
+
+  Pengali:
+    Full Combo   x1.2   (SS + FC  = 360)
+    All Perfect  x1.5   (SS + AP  = 450)
+
+  Contoh: 1.000 point = 520 (Standard Pack) -> butuh
+    ~2 lagu SS full combo  (450 x 2 = 900) ... kurang dikit
+    ~3 lagu SS             (300 x 3 = 900)
+    
+  Lebih jelasnya: 1 Standard Pack ≈ 2-4 lagu.
+  1 Premium Pack (1248) ≈ 3-5 lagu SS.
+
+
+════════════════════════════════════════════════════════════════
+KALAU KARTU DIIBARAT (SELL) — BALIK JADI POINT
+════════════════════════════════════════════════════════════════
+
+  Tier   Harga jual
+  C      40
+  B      80
+  A     180
+  S     360
+  SS    720
+
+  Jadi SS bisa dijual 720 point — hampir sama dengan satu
+  Standard Pack (520). Artinya:
+    jual 1 SS  ->  bisa beli 1 Standard Pack + sisa 200
+
+  Tapi SS tidak bisa didapat dari pack. Pack hanya berisi C, B, A.
+  Untuk naik ke S dan SS harus COMBINE:
+      2 kartu C  -> B
+      3 kartu B  -> A
+      4 kartu A  -> S
+      5 kartu S  -> SS
+
+  Contoh: untuk 1 kartu SS butuh
+      5 S  = 5 x 4 A = 20 A = 20 x 3 B = 300 B = 300 x 2 C
+      TOTAL 600 kartu C  ->  setara 120 pack 5-kartu
+  Itu angka asli sistem combine, bukan salah hitung.
+
+
+════════════════════════════════════════════════════════════════
+JADI POINT ITU EKONOMI YANG SEPENUHNYA LOKAL
+════════════════════════════════════════════════════════════════
+
+  Main lagu  ->  point  ->  pack  ->  kartu C/B/A
+             ->  combine  ->  S/SS  ->  bonus skor saat main
+             ->  skor lebih tinggi  ->  ... (putaran)
+
+  Bonus skor dari kartu yang terpasang di slot:
+    C +1%  B +2%  A +5%  S +9%  SS +14%  (per slot)
+    center slot sampai +20%
+    oshi x1.5
+    team bonus: 3 kartu +3%, 4 kartu +5%, 5 kartu +8%
+
+  Kartu bagus = skor bisa ~3x lipat (itu sebabnya skor 1,5 juta
+  bisa ada padahal skor dasar maksimum 500.000).
+
+
+════════════════════════════════════════════════════════════════
+RINGKASAN 1 KALIMAT
+════════════════════════════════════════════════════════════════
+
+  Point hanya untuk beli pack kartu di Shop; kartu dipakai untuk
+  bonus skor saat main, dan sisanya tidak ada — tidak ada belanja
+  lagu, tidak ada skin, tidak ada apa pun selain itu.

@@ -1,0 +1,96 @@
+════════════════════════════════════════════════════════════════
+  SEMUA PERINTAH VERSI 1 BARIS (aman untuk paste di HP)
+════════════════════════════════════════════════════════════════
+
+KENAPA 1 BARIS:
+  Console di HP (Eruda / Chrome) sering memotong paste di baris
+  baru lalu menjalankan baris pertama saja. Hasilnya error
+  "SyntaxError: missing ) after argument list".
+  Semua perintah di bawah ini SATU BARIS UTUH — jangan dipotong.
+
+CARA PASTE:
+  Copy SATU baris penuh -> paste -> Enter -> tunggu log muncul.
+  JANGAN copy baris penjelasan (tanpa kode) ke console.
+
+Semua sudah diuji di situs live: 200/200 kartu, 200/200 seen.
+
+
+────────────────────────────────────────────────────────────
+1. SEMUA KARTU (C sampai SS, 200 kartu)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.Cards){console.error('Cards tidak ketemu');return}G.Cards.MEMBERS.forEach(function(m){G.Cards.TIERS.forEach(function(t){G.Cards.give(m.id,t.id)})});console.log('kartu tersimpan:',Object.keys(JSON.parse(G.localStorage.getItem('jeketi.cards')||'{}')).length)})()
+   -> harus keluar: kartu tersimpan: 200
+
+
+────────────────────────────────────────────────────────────
+2. HANYA SS (40 kartu, semua member)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.Cards){console.error('Cards tidak ketemu');return}G.Cards.MEMBERS.forEach(function(m){G.Cards.give(m.id,'SS')});console.log('SS terpasang:',G.Cards.MEMBERS.length)})()
+   -> harus keluar: SS terpasang: 40
+
+
+────────────────────────────────────────────────────────────
+3. TANDAI SEMUA KARTU "SUDAH PERNAH DILIHAT" (hapus label Locked)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.Cards){console.error('Cards tidak ketemu');return}var o={};G.Cards.MEMBERS.forEach(function(m){G.Cards.TIERS.forEach(function(t){o[m.id+':'+t.id]=1})});G.localStorage.setItem('jeketi.cardsSeen',JSON.stringify(o));console.log('cardsSeen terisi:',Object.keys(o).length)})()
+   -> harus keluar: cardsSeen terisi: 200
+
+
+────────────────────────────────────────────────────────────
+4. TAMBAH POINT (aman, di bawah batas 1e21)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.Points){console.error('Points tidak ketemu');return}var a=G.Points.get();G.Points.add(999999999);console.log('point:',a,'->',G.Points.get())})()
+   -> harus keluar: point: 0 -> 999999999
+
+
+────────────────────────────────────────────────────────────
+5. PITY PENUH (tinggal 1 pull dapat jaminan)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;var s={};try{s=JSON.parse(G.localStorage.getItem('jeketi.shop')||'{}')}catch(e){}s.pity=14;G.localStorage.setItem('jeketi.shop',JSON.stringify(s));console.log('pity:',s.pity)})()
+   -> harus keluar: pity: 14
+
+
+────────────────────────────────────────────────────────────
+6. HAPUS COOLDOWN DAILY PACK (bisa buka berkali-kali)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;var s={};try{s=JSON.parse(G.localStorage.getItem('jeketi.shop')||'{}')}catch(e){}s.cd={};s.firstDone={};G.localStorage.setItem('jeketi.shop',JSON.stringify(s));console.log('cooldown dihapus')})()
+   -> harus keluar: cooldown dihapus
+
+
+────────────────────────────────────────────────────────────
+7. SET OSHI (bonus 1.5x)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;G.Shop.setOshi('feni');console.log('oshi:','feni')})()
+   -> ganti 'feni' dengan nama lain, huruf kecil semua
+
+
+────────────────────────────────────────────────────────────
+8. CEK SEMUA SEKALIGUS (pakai ini buat mastiin)
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;var c={};try{c=JSON.parse(G.localStorage.getItem('jeketi.cards')||'{}')}catch(e){}var n=0;G.Cards.MEMBERS.forEach(function(m){G.Cards.TIERS.forEach(function(t,i){if(G.Cards.count(m.id,i)>0)n++})});console.log('kartu unik:',Object.keys(c).length,'| terisi:',n,'| point:',G.Points.get(),'| target:',G===window?'window utama':'iframe')})()
+   -> contoh: kartu unik: 200 | terisi: 200 | point: 999999999 | target: window utama
+
+
+────────────────────────────────────────────────────────────
+9. SEMUA SEKALIGUS: kartu + seen + point + pity + cooldown
+────────────────────────────────────────────────────────────
+(function(){var f=document.getElementById('g');var G=(f&&f.contentWindow&&f.contentWindow.Cards)?f.contentWindow:window;if(!G.Cards){console.error('Cards tidak ketemu');return}G.Cards.MEMBERS.forEach(function(m){G.Cards.TIERS.forEach(function(t){G.Cards.give(m.id,t.id)})});var o={};G.Cards.MEMBERS.forEach(function(m){G.Cards.TIERS.forEach(function(t){o[m.id+':'+t.id]=1})});G.localStorage.setItem('jeketi.cardsSeen',JSON.stringify(o));G.Points.add(999999999);var s={};try{s=JSON.parse(G.localStorage.getItem('jeketi.shop')||'{}')}catch(e){}s.pity=14;s.cd={};s.firstDone={};G.localStorage.setItem('jeketi.shop',JSON.stringify(s));console.log('SELESAI - kartu:200 seen:200 point:',G.Points.get())})()
+   -> harus keluar: SELESAI - kartu:200 seen:200 point: 999999999
+
+
+════════════════════════════════════════════════════════════════
+KALAU MASIH ERROR
+════════════════════════════════════════════════════════════════
+
+"Cards tidak ketemu"
+  -> game belum selesai load. Tunggu layar judul muncul, ulangi.
+
+"SyntaxError: missing ) after argument list"
+  -> paste-nya kepotong. Pastikan mulai dari  (function(){  sampai
+     })()  di baris yang sama, tidak ada newline.
+
+Tidak ada error tapi log tidak muncul
+  -> cek nilai lewat perintah nomor 8 (ada semua angkanya).
+
+Ingat: TIDAK perlu reload. Untuk point langsung kelihatan
+tanpa reload. Untuk tampilan kartu, buka My Cards / refresh.
