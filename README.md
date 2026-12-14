@@ -138,3 +138,7 @@ ini — lihat bagian "Catatan keamanan".
 
 - Skrip di `scripts/` tidak pernah mengirim skor ke mana pun.
 - Semua perubahan hanya berlaku di browser yang dipakai.
+
+---
+
+Repo ini dikelola oleh RennZSync.
